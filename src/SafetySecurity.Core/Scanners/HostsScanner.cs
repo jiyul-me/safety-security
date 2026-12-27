@@ -21,7 +21,7 @@ public sealed class HostsScanner : IScanner
         "riotgames.com", "leagueoflegends.com", "playvalorant.com", "steampowered.com", "steamcommunity.com",
         "epicgames.com", "blizzard.com", "battle.net", "nexon.com", "ncsoft.com", "netmarble.com", "hoyoverse.com",
         "naver.com", "daum.net", "kakao.com", "github.com", "discord.com", "paypal.com", "toss.im",
-        "shiftup.co.kr", "nikke-kr.com", "level-infinite.com", "proximabeta.com",
+        "shiftup.co.kr", "nikke-kr.com", "nikke-global.com", "level-infinite.com", "proximabeta.com",
     ];
 
     // 위 도메인 가운데 하위 주소가 아주 많은 큰 포털·서비스. 여기서는 텔레메트리·광고 주소를 막은 줄을 '참고'로 낮춰요.
