@@ -60,6 +60,26 @@ public class HostsTests
         Assert.Equal(Severity.High, One(line).Severity);
     }
 
+    // 니케 PC 런처의 공식 도메인 (2026-12-27 공지로 nikkelauncher.com에서 바뀜). 막거나 다른 IP로 보내면 높음이에요.
+    [Theory]
+    [InlineData("0.0.0.0 nikke-global.com")]
+    [InlineData("127.0.0.1 launcher.nikke-global.com")]
+    [InlineData("203.0.113.5 nikke-global.com")]
+    public void NikkeOfficialLauncherDomainIsProtected(string line)
+    {
+        Assert.Equal(Severity.High, One(line).Severity);
+    }
+
+    // 비슷하게 생긴 주소나, 회사 것이 아니던 예전 런처 주소를 막은 줄은 보호 대상이 아니라 알리지 않아요.
+    [Theory]
+    [InlineData("0.0.0.0 nikke-global.com.example.net")]
+    [InlineData("0.0.0.0 fakenikke-global.com")]
+    [InlineData("0.0.0.0 nikkelauncher.com")]
+    public void LookalikeAndOldNikkeLauncherDomainsAreNotProtected(string line)
+    {
+        Assert.Empty(HostsScanner.Analyze(line, Path));
+    }
+
     [Fact]
     public void IdDoesNotDependOnLineNumber()
     {
